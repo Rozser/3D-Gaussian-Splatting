@@ -13,7 +13,7 @@ from utils.slam_helpers import (transform_to_frame, transformed_params2rendervar
                                 transformed_params2depthplussilhouette,
                                 transformed_semantics2rendervar)
 
-from diff_gaussian_rasterization import GaussianRasterizer as Renderer
+from utils.rasterizer_compat import GaussianRasterizer as Renderer
 from pytorch_msssim import ms_ssim
 from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
 

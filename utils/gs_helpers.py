@@ -10,7 +10,7 @@ from utils.recon_helpers import setup_camera
 from utils.slam_external import build_rotation, calc_psnr
 from utils.eval_helpers import recolor_semantic_img, evaluate_miou
 
-from diff_gaussian_rasterization import GaussianRasterizer as Renderer
+from utils.rasterizer_compat import GaussianRasterizer as Renderer
 
 from pytorch_msssim import ms_ssim
 from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity

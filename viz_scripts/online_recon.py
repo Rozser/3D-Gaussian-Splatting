@@ -15,9 +15,9 @@ import open3d as o3d
 import torch
 import torch.nn.functional as F
 
-from diff_gaussian_rasterization import GaussianRasterizer as Renderer
 from diff_gaussian_rasterization import GaussianRasterizationSettings as Camera
 
+from utils.rasterizer_compat import GaussianRasterizer as Renderer
 from utils.common_utils import seed_everything
 from utils.recon_helpers import setup_camera
 from utils.slam_helpers import get_depth_and_silhouette
@@ -141,7 +141,8 @@ def render(w2c, k, timestep_data, timestep_depth_data, cfg, device="cuda", load_
             projmatrix=cam.projmatrix,
             sh_degree=cam.sh_degree,
             campos=cam.campos,
-            prefiltered=cam.prefiltered
+            prefiltered=cam.prefiltered,
+            debug=getattr(cam, "debug", False)
         )
         im, _, depth, = Renderer(raster_settings=white_bg_cam)(**timestep_data)
         depth_sil, _, _, = Renderer(raster_settings=cam)(**timestep_depth_data)
